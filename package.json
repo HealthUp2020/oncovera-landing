@@ -1,0 +1,18 @@
+{
+  "name": "oncovera-landing",
+  "private": true,
+  "type": "module",
+  "description": "Waitlist landing page for Oncovera — a Polish digital health companion for cancer patients.",
+  "scripts": {
+    "dev": "bun run scripts/dev.js",
+    "build-config": "bun run scripts/build-config.js",
+    "build": "bun run scripts/build.js",
+    "verify": "bun run scripts/verify-supabase.js"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.2"
+  }
+}
