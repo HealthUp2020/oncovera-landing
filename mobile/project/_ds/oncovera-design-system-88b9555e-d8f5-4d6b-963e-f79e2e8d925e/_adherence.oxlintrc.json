@@ -1,0 +1,356 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/brand/**",
+              "components/core/**",
+              "components/forms/**",
+              "ui_kits/landing/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Fraunces|Plus Jakarta Sans|Material Symbols Outlined))/i]",
+        "message": "Font not provided by the design system. Available: Fraunces, Plus Jakarta Sans, Material Symbols Outlined."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: tone, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|accent|calm|success|error)$/]",
+        "message": "<Badge> tone must be one of 'neutral' | 'accent' | 'calm' | 'success' | 'error'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|fullWidth|iconStart|iconEnd|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, fullWidth, iconStart, iconEnd, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|ghost)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|interactive|padding|radius|children|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: tone, interactive, padding, radius, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:card|page|sunken|tint|calm)$/]",
+        "message": "<Card> tone must be one of 'card' | 'page' | 'sunken' | 'tint' | 'calm'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='radius'] > Literal[value!=/^(?:md|card|panel)$/]",
+        "message": "<Card> radius must be one of 'md' | 'card' | 'panel'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FeatureCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|children|key|ref|className|style|children)$/]",
+        "message": "<FeatureCard> doesn't accept that prop. Declared props: icon, title, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Illustration'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|key|ref|className|style|children)$/]",
+        "message": "<Illustration> doesn't accept that prop. Declared props: name, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|error|helper|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, error, helper."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|color|key|ref|className|style|children)$/]",
+        "message": "<Logo> doesn't accept that prop. Declared props: variant, size, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:full|mark)$/]",
+        "message": "<Logo> variant must be one of 'full' | 'mark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RoleOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<RoleOption> doesn't accept that prop. Declared props: value, label."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "FeatureCard": {
+        "replaces": []
+      },
+      "Illustration": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "Logo": {
+        "replaces": []
+      },
+      "RoleOption": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-hover",
+      "--accent-soft",
+      "--border-strong",
+      "--border-subtle",
+      "--calm",
+      "--calm-soft",
+      "--color-background",
+      "--color-error",
+      "--color-error-container",
+      "--color-inverse-on-surface",
+      "--color-inverse-primary",
+      "--color-inverse-surface",
+      "--color-muted",
+      "--color-on-background",
+      "--color-on-error",
+      "--color-on-error-container",
+      "--color-on-primary",
+      "--color-on-primary-container",
+      "--color-on-primary-fixed",
+      "--color-on-primary-fixed-variant",
+      "--color-on-secondary",
+      "--color-on-secondary-container",
+      "--color-on-surface",
+      "--color-on-surface-variant",
+      "--color-on-tertiary",
+      "--color-outline",
+      "--color-outline-variant",
+      "--color-primary",
+      "--color-primary-container",
+      "--color-primary-fixed",
+      "--color-primary-fixed-dim",
+      "--color-sage",
+      "--color-secondary",
+      "--color-secondary-container",
+      "--color-secondary-fixed",
+      "--color-secondary-fixed-dim",
+      "--color-success",
+      "--color-surface",
+      "--color-surface-bright",
+      "--color-surface-container",
+      "--color-surface-container-high",
+      "--color-surface-container-highest",
+      "--color-surface-container-low",
+      "--color-surface-container-lowest",
+      "--color-surface-dim",
+      "--color-surface-variant",
+      "--color-tertiary",
+      "--color-tertiary-container",
+      "--content-max",
+      "--duration-base",
+      "--duration-fast",
+      "--duration-slow",
+      "--ease-soft",
+      "--focus-ring",
+      "--font-body",
+      "--font-display",
+      "--lift-hover",
+      "--margin-desktop",
+      "--margin-mobile",
+      "--radius-card",
+      "--radius-full",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-panel",
+      "--radius-sm",
+      "--shadow-lg",
+      "--shadow-lift",
+      "--shadow-md",
+      "--shadow-sm",
+      "--space-base",
+      "--space-gutter",
+      "--space-lg",
+      "--space-md",
+      "--space-sm",
+      "--space-xl",
+      "--space-xs",
+      "--surface-card",
+      "--surface-page",
+      "--surface-sunken",
+      "--surface-tint",
+      "--text-body",
+      "--text-body-lg-line",
+      "--text-body-lg-size",
+      "--text-body-line",
+      "--text-body-size",
+      "--text-body-weight",
+      "--text-display-line",
+      "--text-display-mobile-line",
+      "--text-display-mobile-size",
+      "--text-display-mobile-tracking",
+      "--text-display-size",
+      "--text-display-tracking",
+      "--text-display-weight",
+      "--text-headline-line",
+      "--text-headline-size",
+      "--text-headline-weight",
+      "--text-label-line",
+      "--text-label-size",
+      "--text-label-tracking",
+      "--text-label-weight",
+      "--text-muted",
+      "--text-on-accent",
+      "--text-strong"
+    ],
+    "tokenKinds": {
+      "--color-primary": "color",
+      "--color-primary-container": "color",
+      "--color-primary-fixed": "color",
+      "--color-primary-fixed-dim": "color",
+      "--color-on-primary": "color",
+      "--color-on-primary-container": "color",
+      "--color-on-primary-fixed": "color",
+      "--color-on-primary-fixed-variant": "color",
+      "--color-inverse-primary": "color",
+      "--color-sage": "color",
+      "--color-secondary": "color",
+      "--color-secondary-container": "color",
+      "--color-secondary-fixed": "color",
+      "--color-secondary-fixed-dim": "color",
+      "--color-on-secondary": "color",
+      "--color-on-secondary-container": "color",
+      "--color-tertiary": "color",
+      "--color-tertiary-container": "color",
+      "--color-on-tertiary": "color",
+      "--color-background": "color",
+      "--color-surface": "color",
+      "--color-surface-bright": "color",
+      "--color-surface-container-lowest": "color",
+      "--color-surface-container-low": "color",
+      "--color-surface-container": "color",
+      "--color-surface-container-high": "color",
+      "--color-surface-container-highest": "color",
+      "--color-surface-variant": "color",
+      "--color-surface-dim": "color",
+      "--color-inverse-surface": "color",
+      "--color-inverse-on-surface": "color",
+      "--color-on-background": "color",
+      "--color-on-surface": "color",
+      "--color-on-surface-variant": "color",
+      "--color-muted": "color",
+      "--color-outline": "color",
+      "--color-outline-variant": "color",
+      "--color-error": "color",
+      "--color-error-container": "color",
+      "--color-on-error": "color",
+      "--color-on-error-container": "color",
+      "--color-success": "color",
+      "--text-strong": "font",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-on-accent": "font",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--surface-sunken": "color",
+      "--surface-tint": "color",
+      "--accent": "color",
+      "--accent-hover": "color",
+      "--accent-soft": "color",
+      "--calm": "color",
+      "--calm-soft": "color",
+      "--border-subtle": "color",
+      "--border-strong": "color",
+      "--focus-ring": "color",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--text-display-size": "font",
+      "--text-display-line": "font",
+      "--text-display-tracking": "font",
+      "--text-display-weight": "font",
+      "--text-display-mobile-size": "font",
+      "--text-display-mobile-line": "font",
+      "--text-display-mobile-tracking": "font",
+      "--text-headline-size": "font",
+      "--text-headline-line": "font",
+      "--text-headline-weight": "font",
+      "--text-body-lg-size": "font",
+      "--text-body-lg-line": "font",
+      "--text-body-size": "font",
+      "--text-body-line": "font",
+      "--text-body-weight": "font",
+      "--text-label-size": "font",
+      "--text-label-line": "font",
+      "--text-label-tracking": "font",
+      "--text-label-weight": "font",
+      "--space-xs": "spacing",
+      "--space-sm": "spacing",
+      "--space-base": "spacing",
+      "--space-gutter": "spacing",
+      "--space-md": "spacing",
+      "--space-lg": "spacing",
+      "--space-xl": "spacing",
+      "--margin-mobile": "spacing",
+      "--margin-desktop": "spacing",
+      "--content-max": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-card": "radius",
+      "--radius-panel": "radius",
+      "--radius-full": "radius",
+      "--shadow-sm": "shadow",
+      "--shadow-md": "shadow",
+      "--shadow-lg": "shadow",
+      "--shadow-lift": "shadow",
+      "--ease-soft": "other",
+      "--duration-fast": "other",
+      "--duration-base": "other",
+      "--duration-slow": "other",
+      "--lift-hover": "other"
+    },
+    "fontFamilies": [
+      "Fraunces",
+      "Material Symbols Outlined",
+      "Plus Jakarta Sans"
+    ]
+  }
+}

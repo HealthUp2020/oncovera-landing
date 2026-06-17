@@ -306,6 +306,150 @@
 </div>
 </div>
 </section>
+<!-- App-Flow Animation Section -->
+<section id="how-it-works" class="bg-surface-container-low py-xl md:py-[120px]">
+<style>
+  #oncovera-demo {
+    /* Fluid phone width: shrinks with viewport, never above 308px (desktop sweet spot) nor below 244px (cramped on small phones). */
+    --phone-w: clamp(244px, 78vw, 308px);
+  }
+  #oncovera-demo .phone-outer {
+    width: var(--phone-w);
+    /* outer-h = 844 * (inner_w / 390) + 16 = (844/390) * (phone-w - 16px) + 16px */
+    height: calc((844 / 390) * (var(--phone-w) - 16px) + 16px);
+    border-radius: clamp(38px, 14vw, 48px);
+    background: #2E2A27;
+    padding: 8px;
+    box-shadow: 0 30px 60px -20px rgba(46,42,39,0.25), 0 8px 20px -10px rgba(46,42,39,0.15);
+    position: relative;
+  }
+  #oncovera-demo .phone-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: clamp(30px, 11vw, 40px);
+    overflow: hidden;
+    position: relative;
+    background: #FDF8F4;
+  }
+  #oncovera-demo .screen-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 390px;
+    height: 844px;
+    border: 0;
+    transform-origin: top left;
+    /* Unitless ratio: (inner_w in px) / (390px) — px/px collapses to unitless for scale(). */
+    transform: scale(calc((var(--phone-w) - 16px) / 390px));
+    opacity: 0;
+    transition: opacity .6s ease;
+    /* Permanently non-interactive so hover/click events bubble to the parent for pause-on-hover and dot navigation. */
+    pointer-events: none;
+  }
+  #oncovera-demo .screen-frame[data-active="true"] { opacity: 1; z-index: 1; }
+  #oncovera-demo #step-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: rgba(212,130,106,0.25);
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: background .25s ease, transform .25s ease;
+  }
+  #oncovera-demo #step-dots button[aria-selected="true"] {
+    background: #D4826A;
+    transform: scale(1.2);
+  }
+  #oncovera-demo #step-dots button:hover { background: rgba(212,130,106,0.6); }
+  #oncovera-demo #step-dots button:focus-visible {
+    outline: 2px solid #D4826A;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #oncovera-demo .screen-frame { transition: none; }
+  }
+</style>
+<div class="w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-12 md:mb-16">
+<h2 class="text-display-lg-mobile md:text-[40px] leading-tight font-serif-brand text-on-surface mb-4">Tak działa Oncovera</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Gdy nie czujesz się dobrze — opisz objawy, a Asystent Oncovera spokojnie pomoże Ci zdecydować, co dalej.</p>
+</div>
+<div class="flex flex-col items-center" id="oncovera-demo">
+<div class="phone-outer">
+<div class="phone-inner" id="phone-viewport">
+<iframe class="screen-frame" data-step="0" data-label="Wsłuchujemy się" loading="lazy" title="Rozmowa — start" src="mobile/project/05-rozmowa.dc.html"></iframe>
+<iframe class="screen-frame" data-step="1" data-label="Analizujemy objawy" loading="lazy" title="Analiza" src="mobile/project/06-analiza.dc.html"></iframe>
+<iframe class="screen-frame" data-step="2" data-label="Dopytujemy o szczegóły" loading="lazy" title="Pytania uzupełniające" src="mobile/project/07-pytania.dc.html"></iframe>
+<iframe class="screen-frame" data-step="3" data-label="Spokojna rekomendacja" loading="lazy" title="Rekomendacja typowa" src="mobile/project/08-rekomendacja-typowa.dc.html"></iframe>
+<iframe class="screen-frame" data-step="4" data-label="Wskazujemy lekarza" loading="lazy" title="Rekomendacja nietypowa" src="mobile/project/09-rekomendacja-nietypowa.dc.html"></iframe>
+<iframe class="screen-frame" data-step="5" data-label="Łączymy ze specjalistą" loading="lazy" title="Konsultacja" src="mobile/project/10-konsultacja.dc.html"></iframe>
+</div>
+</div>
+<div class="mt-8 md:mt-10 flex flex-col items-center gap-4">
+<div class="flex gap-2.5" id="step-dots" role="tablist" aria-label="Kroki rozmowy"></div>
+<p id="step-label" class="text-body-md text-on-surface-variant font-medium" aria-live="polite">Krok 1 z 6 · Wsłuchujemy się</p>
+</div>
+</div>
+</div>
+<script>
+(function() {
+  const root = document.getElementById('oncovera-demo');
+  if (!root) return;
+  const frames = root.querySelectorAll('.screen-frame');
+  const dotsContainer = document.getElementById('step-dots');
+  const labelEl = document.getElementById('step-label');
+  const total = frames.length;
+  const INTERVAL = 5500;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let current = 0;
+  let timer = null;
+  let isHovered = false;
+  let hasFocus = false;
+  let inView = true;
+
+  function show(i) {
+    frames.forEach((f, idx) => f.setAttribute('data-active', idx === i ? 'true' : 'false'));
+    dots.forEach((d, idx) => d.setAttribute('aria-selected', idx === i ? 'true' : 'false'));
+    labelEl.textContent = 'Krok ' + (i + 1) + ' z ' + total + ' · ' + frames[i].dataset.label;
+    current = i;
+  }
+  function advance() { show((current + 1) % total); }
+  function shouldRun() { return !isHovered && !hasFocus && inView && !prefersReduced; }
+  function start() { if (timer || !shouldRun()) return; timer = setInterval(advance, INTERVAL); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function update() { shouldRun() ? start() : stop(); }
+  function resetTimer() { stop(); start(); }
+
+  frames.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', 'Krok ' + (i + 1) + ': ' + f.dataset.label);
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => { show(i); resetTimer(); });
+    dotsContainer.appendChild(b);
+  });
+  const dots = dotsContainer.querySelectorAll('button');
+
+  show(0);
+
+  root.addEventListener('mouseenter', () => { isHovered = true; update(); });
+  root.addEventListener('mouseleave', () => { isHovered = false; update(); });
+  root.addEventListener('focusin', () => { hasFocus = true; update(); });
+  root.addEventListener('focusout', () => { hasFocus = false; update(); });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { inView = e.isIntersecting; update(); });
+    }, { threshold: 0.2 });
+    io.observe(root);
+  }
+
+  update();
+})();
+</script>
+</section>
 <!-- Waitlist Section -->
 <section id="signup" class="w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl md:py-[120px] scroll-mt-20">
 <div class="bg-sage-green/10 rounded-[32px] p-8 md:p-16 max-w-3xl mx-auto flex flex-col items-center text-center border border-sage-green/20">

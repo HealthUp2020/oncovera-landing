@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  .ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:#FDF8F4;}
+  a.row:hover{background:#FBF1EA;border-color:#D4826A;}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#FDF8F4;font-family:'Plus Jakarta Sans',sans-serif;color:#2E2A27;padding:48px 24px 64px;">
+  <div style="max-width:760px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <span style="font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:#D4826A;letter-spacing:-0.01em;">Oncovera</span>
+      <span style="font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#9E8E85;background:#F0E7DF;border-radius:9999px;padding:5px 12px;">Prototyp · 12 ekranów</span>
+    </div>
+    <p style="font-size:17px;line-height:26px;color:#6E5F57;margin:0 0 36px;max-width:520px;">Klikalny przepływ aplikacji mobilnej. Ekrany są połączone — możesz przechodzić między nimi w obrębie telefonu lub wejść w dowolny z listy.</p>
+
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#9E8E85;margin:0 0 12px;">Onboarding</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
+      <a class="row" href="01-logowanie.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">01</span><span style="flex:1;font-size:15px;font-weight:600;">Logowanie</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="02-skrzynka.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">02</span><span style="flex:1;font-size:15px;font-weight:600;">Sprawdź skrzynkę</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="03-konfiguracja.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">03</span><span style="flex:1;font-size:15px;font-weight:600;">Konfiguracja</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="04-zasady.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">04</span><span style="flex:1;font-size:15px;font-weight:600;">Zasady i ograniczenia</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#9E8E85;margin:0 0 12px;">Pierwsza rozmowa</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
+      <a class="row" href="05-rozmowa.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">05</span><span style="flex:1;font-size:15px;font-weight:600;">Rozmowa — start</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="06-analiza.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">06</span><span style="flex:1;font-size:15px;font-weight:600;">Analiza</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="07-pytania.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">07</span><span style="flex:1;font-size:15px;font-weight:600;">Pytania uzupełniające</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="08-rekomendacja-typowa.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">08</span><span style="flex:1;font-size:15px;font-weight:600;">Rekomendacja — typowa</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="09-rekomendacja-nietypowa.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">09</span><span style="flex:1;font-size:15px;font-weight:600;">Rekomendacja — nietypowa</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="10-konsultacja.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">10</span><span style="flex:1;font-size:15px;font-weight:600;">Konsultacja</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#9E8E85;margin:0 0 12px;">Pozostałe</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <a class="row" href="11-profil.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">11</span><span style="flex:1;font-size:15px;font-weight:600;">Profil i ustawienia</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+      <a class="row" href="12-specjalista.dc.html" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(218,193,187,0.6);border-radius:16px;padding:16px 18px;text-decoration:none;color:#2E2A27;transition:all .12s;"><span style="font-family:'Fraunces',serif;font-size:20px;color:#D4826A;width:28px;flex-shrink:0;">12</span><span style="flex:1;font-size:15px;font-weight:600;">Specjalista — wkrótce</span><span class="ms" style="color:#C3B2A8;font-size:20px;">arrow_forward</span></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

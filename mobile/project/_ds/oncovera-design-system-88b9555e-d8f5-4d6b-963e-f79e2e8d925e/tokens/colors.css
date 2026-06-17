@@ -1,0 +1,82 @@
+/* Oncovera — Color tokens
+   Lifted verbatim from the product's Material-3-derived palette.
+   Warm, human, low-contrast. Terracotta primary + sage secondary on warm off-white. */
+
+:root {
+  /* ---- Brand core ---- */
+  --color-primary: #D4826A;          /* dusty terracotta — warm, never alarming */
+  --color-primary-container: #8e412e; /* deep terracotta (hover / pressed) */
+  --color-primary-fixed: #ffdad2;    /* soft tint surface */
+  --color-primary-fixed-dim: #ffb4a2;/* stronger tint */
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffc0b1;
+  --color-on-primary-fixed: #3c0700;
+  --color-on-primary-fixed-variant: #78301f;
+  --color-inverse-primary: #ffb4a2;
+
+  --color-sage: #7BAF9E;             /* sage green — calm, clinical softness */
+
+  --color-secondary: #725a41;        /* warm brown */
+  --color-secondary-container: #ffdcbd;
+  --color-secondary-fixed: #ffdcbd;
+  --color-secondary-fixed-dim: #e1c1a2;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #796046;
+
+  --color-tertiary: #42413d;
+  --color-tertiary-container: #595854;
+  --color-on-tertiary: #ffffff;
+
+  /* ---- Surfaces (warm off-white family) ---- */
+  --color-background: #FDF8F4;
+  --color-surface: #FDF8F4;
+  --color-surface-bright: #fff8f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff1e3;
+  --color-surface-container: #f9ecde;
+  --color-surface-container-high: #f3e6d8;
+  --color-surface-container-highest: #eee0d2;
+  --color-surface-variant: #eee0d2;
+  --color-surface-dim: #e5d8ca;
+  --color-inverse-surface: #362f26;
+  --color-inverse-on-surface: #fcefe0;
+
+  /* ---- Text / content ---- */
+  --color-on-background: #211b12;
+  --color-on-surface: #2E2A27;       /* warm near-black — never pure #000 */
+  --color-on-surface-variant: #55433e;/* secondary text */
+  --color-muted: #9E8E85;            /* placeholders, captions */
+
+  /* ---- Lines ---- */
+  --color-outline: #87726d;
+  --color-outline-variant: #dac1bb;
+
+  /* ---- Semantic ---- */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-success: #7BAF9E;          /* sage doubles as positive/confirmation */
+
+  /* ---- Semantic aliases (use these in components) ---- */
+  --text-strong: var(--color-on-surface);
+  --text-body: var(--color-on-surface-variant);
+  --text-muted: var(--color-muted);
+  --text-on-accent: var(--color-on-primary);
+
+  --surface-page: var(--color-background);
+  --surface-card: var(--color-surface-container-lowest);
+  --surface-sunken: var(--color-surface-container-low);
+  --surface-tint: var(--color-surface-variant);
+
+  --accent: var(--color-primary);
+  --accent-hover: var(--color-primary-container);
+  --accent-soft: var(--color-primary-fixed);
+  --calm: var(--color-sage);
+  --calm-soft: color-mix(in srgb, var(--color-sage) 14%, transparent);
+
+  --border-subtle: var(--color-outline-variant);
+  --border-strong: var(--color-outline);
+
+  --focus-ring: var(--color-primary);
+}

@@ -1,0 +1,73 @@
+/* Oncovera — Typography tokens
+   Display / headline: Fraunces (serif, warm, personable)
+   Body / UI / labels:  Plus Jakarta Sans (friendly, readable)
+   Never Inter / Roboto / Arial. */
+
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Type scale — [size / line-height / tracking / weight] from the product */
+  --text-display-size: 48px;
+  --text-display-line: 56px;
+  --text-display-tracking: -0.02em;
+  --text-display-weight: 700;
+
+  --text-display-mobile-size: 32px;
+  --text-display-mobile-line: 40px;
+  --text-display-mobile-tracking: -0.01em;
+
+  --text-headline-size: 24px;
+  --text-headline-line: 32px;
+  --text-headline-weight: 600;
+
+  --text-body-lg-size: 18px;
+  --text-body-lg-line: 28px;
+
+  --text-body-size: 16px;
+  --text-body-line: 24px;
+  --text-body-weight: 400;
+
+  --text-label-size: 12px;
+  --text-label-line: 16px;
+  --text-label-tracking: 0.05em;
+  --text-label-weight: 600;
+}
+
+/* Convenience composite classes (optional) */
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display-size);
+  line-height: var(--text-display-line);
+  letter-spacing: var(--text-display-tracking);
+  font-weight: var(--text-display-weight);
+  color: var(--text-strong);
+}
+.t-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-size);
+  line-height: var(--text-headline-line);
+  font-weight: var(--text-headline-weight);
+  color: var(--text-strong);
+}
+.t-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg-size);
+  line-height: var(--text-body-lg-line);
+  color: var(--text-body);
+}
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  color: var(--text-body);
+}
+.t-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line);
+  letter-spacing: var(--text-label-tracking);
+  font-weight: var(--text-label-weight);
+  text-transform: none;
+  color: var(--text-strong);
+}

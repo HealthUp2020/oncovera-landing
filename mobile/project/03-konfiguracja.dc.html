@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  .ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:#EDE4DC;}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FDF8F4;display:flex;flex-direction:column;position:relative;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#2E2A27;border-radius:44px;">
+
+  <div style="height:50px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;flex-shrink:0;">
+    <span>9:41</span>
+    <span style="display:flex;gap:7px;align-items:center;">
+      <span class="ms" style="font-size:17px;">signal_cellular_alt</span>
+      <span class="ms" style="font-size:17px;">wifi</span>
+      <span class="ms" style="font-size:19px;">battery_full</span>
+    </span>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:center;padding:6px 20px 10px;flex-shrink:0;">
+    <span style="font-family:'Fraunces',serif;font-size:21px;font-weight:600;color:#D4826A;letter-spacing:-0.01em;">Oncovera</span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:0 28px 28px;overflow-y:auto;">
+
+    <h1 style="font-family:'Fraunces',serif;font-size:29px;line-height:35px;font-weight:600;letter-spacing:-0.01em;margin:14px 0 8px;">Poznajmy się.</h1>
+    <p style="font-size:17px;line-height:26px;color:#6E5F57;margin:0 0 26px;">Powiedz nam, kim jesteś — dostosujemy Oncoverę do Ciebie.</p>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:28px;">
+      <button onClick="{{ pickPatient }}" style="{{ patientTile }}">
+        <span class="ms" style="font-size:30px;color:{{ patientIcon }};">favorite</span>
+        <div style="text-align:left;flex:1;">
+          <div style="font-size:17px;font-weight:600;color:#2E2A27;">Pacjent / Pacjentka</div>
+          <div style="font-size:14px;color:#9E8E85;margin-top:2px;">Jestem w trakcie leczenia</div>
+        </div>
+        <span class="ms" style="font-size:24px;color:{{ patientIcon }};">{{ patientCheck }}</span>
+      </button>
+
+      <button onClick="{{ pickSpecialist }}" style="{{ specialistTile }}">
+        <span class="ms" style="font-size:30px;color:{{ specialistIcon }};">stethoscope</span>
+        <div style="text-align:left;flex:1;">
+          <div style="font-size:17px;font-weight:600;color:#2E2A27;">Specjalista medyczny</div>
+          <div style="font-size:14px;color:#9E8E85;margin-top:2px;">Pracuję z pacjentami</div>
+        </div>
+        <span class="ms" style="font-size:24px;color:{{ specialistIcon }};">{{ specialistCheck }}</span>
+      </button>
+    </div>
+
+    <label style="font-size:13px;font-weight:600;letter-spacing:0.03em;color:#6E5F57;margin-bottom:8px;display:block;">Jak masz na imię?</label>
+    <input type="text" placeholder="Twoje imię" value="Anna" style="width:100%;padding:16px;border:1px solid #DAC1BB;border-radius:14px;background:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;color:#2E2A27;outline:none;" />
+
+    <div style="flex:1;min-height:24px;"></div>
+
+    <a href="{{ nextHref }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#D4826A;color:#fff;border-radius:9999px;padding:17px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(212,130,106,0.32);margin-top:8px;">Dalej</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  state = { role: 'patient' };
+  renderVals() {
+    const sel = this.state.role;
+    const tile = (active) => `display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px;border-radius:18px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;background:${active?'#fff':'#FBF4EE'};border:2px solid ${active?'#D4826A':'#E6D7CE'};box-shadow:${active?'0 6px 18px rgba(212,130,106,0.14)':'none'};transition:all .15s;`;
+    return {
+      pickPatient: () => this.setState({ role: 'patient' }),
+      pickSpecialist: () => this.setState({ role: 'specialist' }),
+      patientTile: tile(sel === 'patient'),
+      specialistTile: tile(sel === 'specialist'),
+      patientIcon: sel === 'patient' ? '#D4826A' : '#C3B2A8',
+      specialistIcon: sel === 'specialist' ? '#D4826A' : '#C3B2A8',
+      patientCheck: sel === 'patient' ? 'check_circle' : 'radio_button_unchecked',
+      specialistCheck: sel === 'specialist' ? 'check_circle' : 'radio_button_unchecked',
+      nextHref: sel === 'patient' ? '04-zasady.dc.html' : '12-specjalista.dc.html',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 // Builds the deployable site into ./dist:
 //   - index.html and main.js are copied as-is
+//   - mobile/project/ is copied (used by the "Tak działa Oncovera" animation iframes)
 //   - config.js is generated from SUPABASE_URL + SUPABASE_ANON_KEY env vars
 //
-// Used by `bun run build` locally and by the GitLab Pages pipeline.
+// Used by `bun run build` locally and by the GitHub Pages pipeline.
 
 import { mkdir, rm, cp } from "node:fs/promises";
 
@@ -19,6 +20,10 @@ await mkdir("dist", { recursive: true });
 
 await cp("index.html", "dist/index.html");
 await cp("main.js", "dist/main.js");
+
+// Mobile-app prototype screens loaded by the landing page's animation section iframes.
+// Only the project/ subfolder is needed at runtime; README and chat history stay in the repo.
+await cp("mobile/project", "dist/mobile/project", { recursive: true });
 
 await Bun.write(
   "dist/config.js",

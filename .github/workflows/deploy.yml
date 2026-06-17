@@ -4,7 +4,7 @@
 #   SUPABASE_URL       — the project URL (e.g. https://deorveuiivovdlhfwwaw.supabase.co)
 #   SUPABASE_ANON_KEY  — the anon public JWT (safe to expose; RLS is the security boundary)
 #
-# Before the first run, enable Pages: Settings → Pages → Source: "GitHub Actions".
+# Pages is auto-enabled by `actions/configure-pages` (enablement: true) on first run.
 
 name: Deploy to GitHub Pages
 
@@ -43,6 +43,8 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
 
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true # auto-enable Pages with Source=GitHub Actions if not already set
 
       - uses: actions/upload-pages-artifact@v3
         with:

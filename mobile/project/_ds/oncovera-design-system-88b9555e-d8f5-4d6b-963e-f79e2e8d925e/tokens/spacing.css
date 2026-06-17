@@ -1,0 +1,40 @@
+/* Oncovera — Spacing, radii & elevation tokens */
+
+:root {
+  /* ---- Spacing scale (from product) ---- */
+  --space-xs: 4px;
+  --space-sm: 12px;
+  --space-base: 8px;
+  --space-gutter: 24px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+
+  /* Page margins */
+  --margin-mobile: 16px;
+  --margin-desktop: 64px;
+
+  /* Content width */
+  --content-max: 1200px;
+
+  /* ---- Corner radii ---- (rounded everywhere; nothing sharp) */
+  --radius-sm: 4px;
+  --radius-md: 8px;     /* inputs */
+  --radius-lg: 12px;
+  --radius-card: 24px;  /* feature cards */
+  --radius-panel: 32px; /* large panels / form well */
+  --radius-full: 9999px;/* buttons, chips, avatars */
+
+  /* ---- Elevation ---- soft, warm-tinted, never harsh black ---- */
+  --shadow-sm: 0 1px 2px rgba(46, 42, 39, 0.06), 0 1px 3px rgba(46, 42, 39, 0.05);
+  --shadow-md: 0 4px 12px rgba(46, 42, 39, 0.08);
+  --shadow-lg: 0 12px 32px rgba(46, 42, 39, 0.10);
+  --shadow-lift: 0 8px 20px rgba(212, 130, 106, 0.18); /* terracotta-tinted hover lift */
+
+  /* ---- Motion ---- gentle, never jarring (stressed audience) ---- */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --duration-fast: 150ms; /* @kind other */
+  --duration-base: 250ms; /* @kind other */
+  --duration-slow: 600ms; /* @kind other */
+  --lift-hover: translateY(-2px); /* @kind other */
+}
